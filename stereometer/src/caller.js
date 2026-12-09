@@ -1,10 +1,11 @@
 import { cube } from "./cube"
 import { point } from "./line"
+import { square } from "./square"
 import { splitVertices } from "./parser"
 
 var callbacks = {
     cube: cube,
-
+    square: square
 }
 
 function renderScene(commands){

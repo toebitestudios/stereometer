@@ -12,9 +12,11 @@ function round(vec){
 function noVertices(geometry){
     switch (geometry){
         case "cube":
-            return 8    
+            return 8   
         case "line":
             return 2
+        case "square":
+            return 4
         default:
             throw new GeometryError(`No ${geometry} geometry.`)
     }
@@ -99,16 +101,16 @@ class Geometry{
                 if (flag++){
                     q = i
                     vq = new THREE.Vector3(...v)
-                    aq = avs[i]
+                    aq = avs[i].clone();
                 }else{
                     p = i
                     vp = new THREE.Vector3(...v)
-                    ap = avs[i]
+                    ap = avs[i].clone();
                     break;
                 }
             }
         }
-
+        console.log(p, q, vp, vq, ap, aq)
         return{
             p, q, vp, vq, ap, aq
         }
@@ -153,7 +155,9 @@ class Geometry{
         let scalarCoords = [];
         let temp = new THREE.Vector3();
         for (let i = 0; i < vertices.length; i++){
-            temp = round(avs[i].clone().applyMatrix4(transform));
+            temp.copy(avs[i]);
+            temp.applyMatrix4(transform);
+            temp = round(temp);
             vectorCoords.push(temp);
             scalarCoords.push(...temp);
             if (!world.points[vertices[i]]){
@@ -161,14 +165,20 @@ class Geometry{
                 // DODAJ ili PROMJENI da su točke vektori
             }
         }
-
+        //console.log(vectorCoords)
         return {
             vectorCoords, scalarCoords, transform
         }
     }
 
-    geom3D(transform, params){
-        const geometry = new THREE.BoxGeometry();
+    geom2OR3(geomType, transform, params){
+        let geometry;
+        if (geomType == "cube"){
+            geometry = new THREE.BoxGeometry();
+        }else if (geomType == "square"){
+            geometry = new THREE.PlaneGeometry();
+        }
+        
         geometry.applyMatrix4(transform);
         const material = new THREE.MeshBasicMaterial({
             color: params.color,
@@ -199,7 +209,7 @@ class Geometry{
             let vc, sc = setCoords(geometry, vectorCoords, "vectors")
             this.vectorCoords = vc
             this.scalarCoords = sc
-            let {sides, edges} = this.geom3D(transform, params)
+            let {sides, edges} = this.geom2OR3(geometry, transform, params)
             this.sides = sides;
             this.edges = edges;
         }else

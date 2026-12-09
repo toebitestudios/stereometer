@@ -6,7 +6,7 @@
 
 body{
     display: grid;
-    grid-template-columns: 65fr 35fr;
+    /*grid-template-columns: 65fr 35fr;*/
     width: 100vw;
     height: 100vh;
     padding: 1.0rem;
@@ -23,4 +23,6 @@ body{
 
 #code-area{
     margin: 0.0rem;
+    position:absolute;
+    visibility: hidden;
 }

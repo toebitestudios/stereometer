@@ -34,64 +34,18 @@ renderer.setSize(rect.width, rect.height);
 //renderer.setClearColor(0x000000, 0);
 document.getElementById("draw-area").appendChild(renderer.domElement);
 
-/* -    -   -   -   -   -   -   - */
-/*
 let commands = await parse(
-    `cube ABCD_A1B1C1D1(color: blue);
-    H = 5/6 * DB1;
-    cube DHIJ_D1B1C1D1(color: green);`
-);
-let objects = renderScene(commands)
-for (let object of objects){
-    console.log(object)
-    if (object.geometry == "body"){
-        scene.add(object.edges)
-        scene.add(object.sides)
-    }else if (object.geometry == "point"){
-        scene.add(object.point)
-        scene.add(object.line)
-    }else{
-        throw new UnexpectedError("name?", "Non existant geometry parsed.")
-    }
-}
-
-let cube1 = cube(0x00ff00, "A", "B", "C", "D", "A1", "B1", "C1", "D1");
-scene.add(cube1.sides);
-scene.add(cube1.edges);
-let cube2 = cube(0xffff00, "B", "E", "F", "C", "B1", "E1", "F1", "C1");
-scene.add(cube2.sides);
-scene.add(cube2.edges);
-try{
-    let p1= newPoint("J", 0.5, "A", "D")
-    let p2 = newPoint("I1", 3/4, "A", "F1")
-    scene.add(p1.point)
-    scene.add(p1.line)
-    scene.add(p2.point)
-    scene.add(p2.line)
-}catch (err){
-    console.log(err)
-}
-
-let smallCube = cube(0x0000ff, "A", "G", "J", "H", "A1", "G1", "J1", "H1");
-scene.add(smallCube.sides);
-scene.add(smallCube.edges);
-
-let bigCube = cube(0xffaa00, "I1", "E1", "K", "L", "M", "N", "O", "P");
-scene.add(bigCube.sides);
-scene.add(bigCube.edges);
-*/
-/* -    -   -   -   -   -   -  -  */
-
-let commands = await parse(
-    `cube ABCD_A1B1C1D1(color: #ff00ff);
-    H = 0.25 * DB1;
-    cube DHIJ_D'H1I1J1(color: #00ffff);`
+    `cube ABCD_A1B1C1D1(color: #ff0000);
+    E = 0.25 * DB1;    
+    cube E0FG_E1HF1G1(color: #00d0ee);
+    cube DEIJ_D2H1I1J1(color: #0000ff);
+    square A0KL(color: #00ff00);`
 );
 console.log(commands)
 
 let objects = renderScene(commands)
 for (let object of objects){
-    if (object.geometry == "body"){
+    if (object.geometry == "body" || object.geometry == "shape"){
         scene.add(object.edges)
         scene.add(object.sides)
     }else if (object.geometry == "point"){
