@@ -1,5 +1,6 @@
-const vertex = "(?:[A-Z](?:[0-9]|')?)|0";
+const vertex = "(?:[A-Z](?:[1-9]|')?)|0";
 // za sad ne smije biti nikakvih razmaka između vertexa
+//problem je H0H1R => parsira 3 vrha: H0, H1 i R, a ne: H, 0, H1, R
 function verticesExp(verticesGroups, name = "vertices", ){
     let v = "(?<" + name + ">";
     for (let i = 0; i < verticesGroups.length; i++){
@@ -19,6 +20,10 @@ const geometriesData = {
         v: [4, 4],
         params: ["color"]
     },
+    square: {
+        v: [4],
+        params: ["color"]
+    }
 }
 const paramExps = {
     color: "(color:\\s*)(#[0-9A-Fa-f]{6}|[A-Za-z]+)"
